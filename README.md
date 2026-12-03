@@ -1,70 +1,38 @@
-# Getting Started with Create React App
+# Voice Recording App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A React web app for collecting voice recordings. Users sign in, read short phrases aloud (quotes, advice and so on), and record each one in the browser. The app uploads every clip to the cloud and keeps track of which phrases each user has already recorded, a lot like a crowd-sourced speech dataset.
 
-## Available Scripts
+I built it in 2022 as a front-end + Firebase project.
 
-In the project directory, you can run:
+## Features
 
-### `npm start`
+- **Sign-in:** email/password or Google, using Firebase Authentication. Each user gets a profile document in Firestore.
+- **Recording in the browser** with `react-media-recorder`. Record, listen back, then submit.
+- **Phrase sets stored in Firestore** ("folders" of texts). The record page only shows phrases you haven't recorded yet.
+- **Uploads** go to Firebase Storage under the phrase and user, and the clip's link is saved alongside the recording.
+- **My account** page listing your recordings.
+- **Contribution guidelines** page (what counts as a good recording, common misreadings).
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Stack
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+React 18 · React Router 6 · Context API · Firebase (Auth, Firestore, Storage) · react-media-recorder · Sass / CSS modules
 
-### `npm test`
+## Run it
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+```bash
+npm install
+npm start          # http://localhost:3000
+```
 
-### `npm run build`
+The Firebase project settings are in `src/utils/firebase/firebase.utils.js`. To run the app against your own backend, create a Firebase project with Auth, Firestore and Storage turned on, and replace the `firebaseConfig` values.
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Structure
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
-
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
-
-### `npm run eject`
-
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
-
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
-
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
-
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
-
-## Learn More
-
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+```
+src/
+  routes/        home, record, authentification, my account, tips (guidelines), navigation
+  components/    audio recorder, sign-in / sign-up forms, dynamic text, user profile, footer
+  contexts/      user, files (phrase sets), recordings
+  utils/firebase Firebase setup + auth, Firestore and Storage helpers
+  text-data.js   seed phrases for the Firestore folders
+```
